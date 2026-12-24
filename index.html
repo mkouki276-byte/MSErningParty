@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSErningParty</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{background:#171717;padding:20px;text-align:center;border-bottom:2px solid #e21b35}
+header h1{color:#ff263f}
+nav{display:flex;justify-content:space-around;padding:15px;background:#171717}
+button{background:#e21b35;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:16px}
+main{padding:15px}
+.card{background:#1b1b1b;border-radius:15px;padding:16px;margin-bottom:15px}
+video{width:100%;max-height:350px;background:#000;border-radius:12px}
+input{max-width:100%;margin:12px 0;color:white}
+h2{color:#ff3048}
+.points{font-size:28px;color:#ff3048;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>❤️ MSErningParty</h1>
+<p>شارك فيديوهاتك وابدأ رحلتك!</p>
+</header>
+
+<nav>
+<span>🏠 الرئيسية</span>
+<span>🎬 الفيديوهات</span>
+<span>👤 حسابي</span>
+</nav>
+
+<main>
+
+<div class="card">
+<h2>🎬 نشر فيديو جديد</h2>
+<input type="file" id="videoFile" accept="video/*">
+<video id="preview" controls></video>
+<button onclick="publish()">نشر الفيديو</button>
+</div>
+
+<div class="card">
+<h2>❤️ الفيديوهات</h2>
+<div id="videos">لا توجد فيديوهات بعد</div>
+</div>
+
+<div class="card">
+<h2>🎯 المهام اليومية</h2>
+<p>شاهد الفيديوهات وتفاعل مع المحتوى.</p>
+<button onclick="task()">إكمال المهمة</button>
+<p id="taskStatus"></p>
+</div>
+
+<div class="card">
+<h2>💰 محفظتي</h2>
+<p>نقاط تجريبية:</p>
+<div class="points" id="points">0</div>
+<p>هذه نقاط تجريبية وليست أموالاً قابلة للسحب.</p>
+</div>
+
+<div class="card">
+<h2>👤 حسابي</h2>
+<p>مرحباً بك في MSErningParty</p>
+<p>منصة مشاركة الفيديوهات.</p>
+</div>
+
+</main>
+
+<script>
+let points=0;
+let fileInput=document.getElementById('videoFile');
+let preview=document.getElementById('preview');
+
+fileInput.onchange=function(){
+if(this.files[0]){
+preview.src=URL.createObjectURL(this.files[0]);
+}
+};
+
+function publish(){
+if(!fileInput.files.length){
+alert('اختر فيديو أولاً');
+return;
+}
+
+let video=document.createElement('video');
+video.src=preview.src;
+video.controls=true;
+video.style.width='100%';
+
+let box=document.createElement('div');
+box.className='card';
+box.appendChild(video);
+
+let like=document.createElement('button');
+like.textContent='❤️ إعجاب 0';
+let count=0;
+
+like.onclick=function(){
+count++;
+like.textContent='❤️ إعجاب '+count;
+};
+
+box.appendChild(like);
+document.getElementById('videos').prepend(box);
+alert('تمت إضافة الفيديو للمعاينة!');
+}
+
+function task(){
+points+=10;
+document.getElementById('points').textContent=points;
+document.getElementById('taskStatus').textContent='أكملت المهمة التجريبية! +10 نقاط';
+}
+</script>
+
+</body>
+</html>
+
+HTML
